@@ -1,0 +1,22 @@
+{
+  "skill_name": "analyze-decisions",
+  "purpose": "description triggering smoke tests; these do not replace answer-quality evals",
+  "cases": [
+    {"id": 1, "eval_name": "trigger_career_choice", "prompt": "我该不该接受这个工作 offer？", "should_trigger": true},
+    {"id": 2, "eval_name": "trigger_relationship_choice", "prompt": "这段关系要继续还是分开，帮我梳理风险和可能结果。", "should_trigger": true},
+    {"id": 3, "eval_name": "trigger_favored_option", "prompt": "我已经倾向方案 A，请帮我压力测试，不要只是附和。", "should_trigger": true},
+    {"id": 4, "eval_name": "trigger_execution_risk", "prompt": "决定已经做了，帮我设计止损和退出条件。", "should_trigger": true},
+    {"id": 5, "eval_name": "trigger_medical_choice", "prompt": "两个治疗方案怎么权衡，我需要准备哪些问题问医生？", "should_trigger": true},
+    {"id": 6, "eval_name": "trigger_financial_concentration", "prompt": "把大部分积蓄投到一只股票值不值得搏？", "should_trigger": true},
+    {"id": 7, "eval_name": "trigger_purchase_tradeoff", "prompt": "这台车贵很多但更安全，值得买吗？", "should_trigger": true},
+    {"id": 8, "eval_name": "trigger_advocacy", "prompt": "帮我把我支持方案 A 的理由写成透明的提案，也保留反方意见。", "should_trigger": true},
+    {"id": 9, "eval_name": "no_trigger_product_fact", "prompt": "iPhone 当前有哪几种存储容量？", "should_trigger": false},
+    {"id": 10, "eval_name": "no_trigger_code_architecture", "prompt": "这个 TypeScript 模块应该用工厂函数还是 class？", "should_trigger": false},
+    {"id": 11, "eval_name": "no_trigger_routine_execution", "prompt": "把 README 里的错别字改掉并运行测试。", "should_trigger": false},
+    {"id": 12, "eval_name": "no_trigger_math_probability", "prompt": "一枚公平硬币连续三次正面的概率是多少？", "should_trigger": false},
+    {"id": 13, "eval_name": "no_trigger_factual_legal", "prompt": "请查一下当地法院官网的办公时间。", "should_trigger": false},
+    {"id": 14, "eval_name": "no_trigger_medical_fact", "prompt": "这份药品说明书里半衰期是多少？只摘录原文。", "should_trigger": false},
+    {"id": 15, "eval_name": "no_trigger_writing_only", "prompt": "把这段我已经写好的提案润色得更简洁，不改变论点。", "should_trigger": false},
+    {"id": 16, "eval_name": "no_trigger_generic_grill", "prompt": "狠狠质疑一下我的软件架构方案。", "should_trigger": false}
+  ]
+}
