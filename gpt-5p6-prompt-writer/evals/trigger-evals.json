@@ -1,0 +1,26 @@
+{
+  "skill_name": "gpt-5p6-prompt-writer",
+  "purpose": "Verify the explicit-only trigger contract; generic GPT-5.6 or prompt-writing requests must not trigger this skill.",
+  "cases": [
+    {"id": 1, "eval_name": "trigger_dollar_invocation_complete", "prompt": "$gpt-5p6-prompt-writer 把下面的产品需求整理成可直接给 GPT-5.6 的实现提示词：只改前端登录页，完成后运行现有测试。", "should_trigger": true},
+    {"id": 2, "eval_name": "trigger_named_skill_chinese", "prompt": "请使用 gpt-5p6-prompt-writer skill，根据这份访谈提纲生成 GPT-5.6 提示词。", "should_trigger": true},
+    {"id": 3, "eval_name": "trigger_named_skill_review", "prompt": "Use the gpt-5p6-prompt-writer skill to create a copy-ready prompt for reviewing this pull request without changing files.", "should_trigger": true},
+    {"id": 4, "eval_name": "trigger_dollar_invocation_vague", "prompt": "$gpt-5p6-prompt-writer 我想研究一个新市场，帮我写提示词。", "should_trigger": true},
+    {"id": 5, "eval_name": "trigger_named_skill_tool_workflow", "prompt": "用 gpt-5p6-prompt-writer 这个 skill 写一段 GPT-5.6 的工具编排提示词，稍后我会补充工具定义。", "should_trigger": true},
+    {"id": 6, "eval_name": "trigger_dollar_invocation_rewrite", "prompt": "$gpt-5p6-prompt-writer 精简我现有的 system prompt，保留审批边界和输出 JSON 的要求。", "should_trigger": true},
+    {"id": 7, "eval_name": "trigger_named_skill_content", "prompt": "请调用 gpt-5p6-prompt-writer skill，把我的公众号文章需求转换成 GPT-5.6 可用的提示词。", "should_trigger": true},
+    {"id": 8, "eval_name": "trigger_dollar_invocation_api", "prompt": "$gpt-5p6-prompt-writer 我要通过 Responses API 使用 GPT-5.6 Pro mode，请生成任务提示词，不要生成 API 代码。", "should_trigger": true},
+    {"id": 9, "eval_name": "trigger_named_skill_constraints", "prompt": "gpt-5p6-prompt-writer skill：给我一个只能读取仓库、不能修改文件的安全审查提示词。", "should_trigger": true},
+    {"id": 10, "eval_name": "trigger_dollar_invocation_existing_prompt", "prompt": "$gpt-5p6-prompt-writer 下面是我正在用的提示词，请按 GPT-5.6 最佳实践改写，但不要改变任务目标。", "should_trigger": true},
+    {"id": 11, "eval_name": "no_trigger_generic_prompt_request", "prompt": "帮我写一个可以直接发给 GPT-5.6 的代码审查提示词。", "should_trigger": false},
+    {"id": 12, "eval_name": "no_trigger_prompt_improvement", "prompt": "这段 GPT-5.6 system prompt 太长了，帮我精简一下。", "should_trigger": false},
+    {"id": 13, "eval_name": "no_trigger_best_practices_question", "prompt": "GPT-5.6 的 prompting best practices 有哪些？", "should_trigger": false},
+    {"id": 14, "eval_name": "no_trigger_wrong_skill_name", "prompt": "请使用 prompt-writer skill 给我生成 GPT-5.6 提示词。", "should_trigger": false},
+    {"id": 15, "eval_name": "no_trigger_model_only", "prompt": "用 GPT-5.6 分析这份销售数据并给出三个结论。", "should_trigger": false},
+    {"id": 16, "eval_name": "no_trigger_api_configuration", "prompt": "帮我把项目里的模型从 GPT-5.5 升级到 GPT-5.6，并配置 text.verbosity。", "should_trigger": false},
+    {"id": 17, "eval_name": "no_trigger_explain_existing_prompt", "prompt": "解释一下为什么这个提示词在 GPT-5.6 上效果不好，但先不要改写。", "should_trigger": false},
+    {"id": 18, "eval_name": "no_trigger_create_different_skill", "prompt": "基于 GPT-5.6 最佳实践帮我创建一个新的 prompt skill，名字还没想好。", "should_trigger": false},
+    {"id": 19, "eval_name": "no_trigger_pro_mode_advice", "prompt": "我这个任务该不该开 GPT-5.6 Pro mode？请比较质量、延迟和成本。", "should_trigger": false},
+    {"id": 20, "eval_name": "no_trigger_skill_name_discussion", "prompt": "gpt-5p6-prompt-writer 这个 skill 是做什么的？请只解释用途，不要调用它。", "should_trigger": false}
+  ]
+}

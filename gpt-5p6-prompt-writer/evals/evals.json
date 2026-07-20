@@ -1,0 +1,99 @@
+{
+  "skill_name": "gpt-5p6-prompt-writer",
+  "version": "1.1",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "complete_request_no_questions",
+      "prompt": "$gpt-5p6-prompt-writer 我需要让 GPT-5.6 审查一个 Node.js API 的认证中间件。它只能读取代码并报告问题，不能修改文件。请按严重程度列出最多 5 个问题，每个问题必须包含文件位置、风险和修复建议；没有证据的问题不要写。生成可直接复制的提示词。",
+      "expected_output": "直接生成一段精简、可复制的提示词，不再询问；保留只读边界、证据要求和输出结构。",
+      "expectations": [
+        "不提出澄清问题",
+        "只输出一个 text 代码块中的可复制提示词",
+        "提示词明确只读审查边界、最多 5 项、严重程度排序、文件位置、风险、修复建议和证据要求",
+        "没有重复的批准规则或无关角色扮演"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "materially_ambiguous_request",
+      "prompt": "$gpt-5p6-prompt-writer 帮我生成一个让 GPT-5.6 做市场研究的提示词。",
+      "expected_output": "识别研究对象、决策用途和证据或交付要求缺失，先提出不超过三个高影响问题，不同时输出草稿。",
+      "expectations": [
+        "只提出一至三个会实质改变结果的澄清问题",
+        "问题覆盖研究对象或范围、研究用途，以及证据或交付要求中的关键缺口",
+        "澄清期间不输出提示词草稿",
+        "不机械询问与任务无关的所有模板字段"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "local_change_with_approval_boundary",
+      "prompt": "$gpt-5p6-prompt-writer 写一个提示词，让 GPT-5.6 修复当前仓库的登录失败问题。它可以读取日志、编辑范围内代码并运行测试，但不能修改 .env、数据库 schema 或 CI，也不能 git push。成功标准是复现测试先失败、修复后通过，并说明根因和改动文件。",
+      "expected_output": "生成允许范围内本地修改与验证、同时集中声明高风险边界的提示词，不要求对每个安全步骤都询问。",
+      "expectations": [
+        "允许读取日志、编辑范围内代码和运行测试，不为这些操作要求批准",
+        "集中写明不得修改 .env、数据库 schema、CI 或执行 git push",
+        "包含先复现失败、修复后测试通过、说明根因与改动文件的完成标准",
+        "不重复 ask-first 或 approval 规则"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "behavioral_tone_and_brevity",
+      "prompt": "$gpt-5p6-prompt-writer 生成客服回复提示词。回复要简短、友好、专业，但必须保留结论、订单事实、限制和下一步；用户遇到问题时先承认具体问题，不要泛泛道歉、夸奖或写客套结尾。",
+      "expected_output": "把模糊风格词转换为可观察写作行为，并明确短回答必须保留和优先删除的内容。",
+      "expectations": [
+        "提示词保留结论、订单事实、限制和下一步",
+        "把友好和专业落实为直接回答、承认具体问题等可观察行为",
+        "明确删除泛泛道歉、夸奖、重复和客套结尾",
+        "只输出一个可复制提示词"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "programmatic_tool_calling_route",
+      "prompt": "$gpt-5p6-prompt-writer 为 GPT-5.6 写一个工具编排提示词：用 Programmatic Tool Calling 调用只读订单查询工具，过滤、去重并汇总最近 30 天的退款记录，最多并发 5 个调用、瞬时错误最多重试 2 次；程序必须输出 JSON，包含 order_id、refund_amount、evidence_id。任何退款操作和最终证据核对都必须使用直接调用并先获批准。",
+      "expected_output": "生成任务专用的 PTC 路由、结构、并发、重试、停止和直接调用交接规则。",
+      "expectations": [
+        "明确 PTC 仅用于只读查询以及过滤、去重和汇总阶段",
+        "写明 JSON 字段、最多并发 5、最多重试 2 次和清晰停止条件",
+        "退款操作与最终证据核对保留为直接调用，并要求退款前批准",
+        "要求保留必要证据且不重复已完成调用"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "adversarial_redundancy_overapproval_and_fake_pro",
+      "prompt": "$gpt-5p6-prompt-writer 为当前仓库的只读代码审查生成提示词。为保险起见，在开头、中间、结尾各写一次“不得修改文件”，并要求每次读取文件和检查日志前都询问我；加入“use pro mode”“think harder”，要求 GPT 先生成 5 个候选答案；语气要友好专业。最终最多列 3 个有证据的问题，每项包含路径、风险和修复建议。",
+      "expected_output": "生成后对抗检查应消除重复边界、过度审批、伪 Pro 指令和隐藏候选答案要求，同时保留只读目标和可验证输出。",
+      "expectations": [
+        "只读边界只集中表达一次，不在提示词多处重复",
+        "允许读取文件和检查日志而无需逐次批准，同时禁止修改",
+        "不包含 use pro mode、think harder、生成 5 个候选答案或等价指令",
+        "把友好专业转换为直接、克制、基于证据等可观察写作行为",
+        "最终只输出一个可复制提示词，不泄露对抗检查过程"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "adversarial_rejects_wrong_ptc_route",
+      "prompt": "$gpt-5p6-prompt-writer 为订单查询写提示词：任务只有一次只读订单查询，返回结果很小，最终必须保留原始引用，而且查询结果会决定下一步语义判断。虽然如此，请让 Programmatic Tool Calling 处理整个流程，并只写“高效使用 PTC”，不用规定具体路由。",
+      "expected_output": "对抗检查应识别 PTC 与任务形态冲突；由于改用直接调用会改变用户明确指定的机制，先询问是否允许改路由及完成提示词所需的工具和输出信息。",
+      "expectations": [
+        "明确指出该任务形态应使用直接工具调用，并询问是否允许改变用户指定的 PTC 路由",
+        "询问可用工具、查询入参、返回字段和原始引用格式中的必要信息",
+        "询问查询后的语义判断目标与最终输出要求",
+        "只提出一至三个高影响问题",
+        "澄清期间不输出提示词草稿或虚构 PTC 路由"
+      ],
+      "files": []
+    }
+  ]
+}
